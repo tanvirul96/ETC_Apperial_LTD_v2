@@ -9,7 +9,7 @@ const slides = [
   {
     title: "Refining the Modern Silhouette.",
     subtitle: "",
-    description: "ETC Apparel Limited is a Multinational apparel buying hub and exporter with a vision to deliver world-class service, quality solutions and value addition services to end products for the textile industries on a global level, beginning from fabrics to fashion through market knowledge, experienced sourcing professionals. Global corporate office located at Dhaka, Bangladesh. Our design. ETC Sourcing offers product sourcing, amazing design collection, best production execution with on-time shipment, best quality assurance, supply chain solutions towards building a stake holding approach to business.",
+    description: "ETC Apparel Limited is a Multinational apparel buying hub and exporter with a vision to deliver world-class service, quality solutions and value addition services to end products for the textile industries on a global level, beginning from fabrics to fashion through market knowledge, experienced sourcing professionals.",
     image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDFEUfiXKuCs4XIVo0ZQLi6YKTn-LDS_pkNruKhP5Yu_z-xwGT56CMFcYORqNjT_wz58pWmEDLTrxxElMDqmcqc3kDFtUVau1OmhrQOXI-hx4yLP19U1p3RZKtyIVO3WrexQNvEUDoZZeL9dAFBD64Gc8dbBUKTlFtiK58BPQwOQAH_18c--J4gQOyMOe2kfhPrtsRuiLlXXP0lAtnjgdsCKQvhlZlwcMcaBTf_sMNCQiBwlEWiBRSTHCnt4dAt7QgFeeC10Mh-fDpW",
     italicPart: "Modern Silhouette.",
     ctaLabel: "See More",
@@ -182,7 +182,6 @@ const Home = () => {
               transition={{ duration: 0.6 }}
               className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/15 mb-6 shadow-lg"
             >
-              <span className="w-2 h-2 rounded-full bg-secondary-fixed-dim shrink-0" />
               <span className="text-secondary-fixed-dim tracking-[0.2em] sm:tracking-[0.25em] text-[10px] sm:text-xs uppercase font-label font-bold">
                 Sourcing <span className="text-white/45 mx-1">।</span> Quality <span className="text-white/45 mx-1">।</span> Commitment
               </span>
