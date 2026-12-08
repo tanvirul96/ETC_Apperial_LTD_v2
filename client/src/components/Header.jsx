@@ -73,8 +73,8 @@ const Header = () => {
               <span className={`font-headline text-[15px] sm:text-[16px] md:text-[17px] font-black tracking-[0.06em] leading-none transition-colors duration-300 ${isTransparent ? 'text-white' : 'text-primary'}`}>
                 ETC APPAREL LIMITED
               </span>
-              <span className={`font-body text-[7.5px] sm:text-[8px] md:text-[8.5px] tracking-[0.02em] mt-1.5 font-medium transition-colors duration-300 ${isTransparent ? 'text-white/75' : 'text-on-surface-variant'}`}>
-                Built to Build your clothing business
+              <span className={`font-label text-[7.5px] sm:text-[8px] md:text-[8.5px] tracking-[0.1em] mt-1.5 font-semibold transition-colors duration-300 ${isTransparent ? 'text-white/80' : 'text-on-surface-variant'}`}>
+                Sourcing । Quality । Commitment
               </span>
             </div>
           </Link>

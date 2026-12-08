@@ -9,9 +9,11 @@ const slides = [
   {
     title: "Refining the Modern Silhouette.",
     subtitle: "",
-    description: "An editorial journey through textile innovation and architectural tailoring. Crafted for the global curator who values silence over noise.",
+    description: "ETC Apparel Limited is a Multinational apparel buying hub and exporter with a vision to deliver world-class service, quality solutions and value addition services to end products for the textile industries on a global level, beginning from fabrics to fashion through market knowledge, experienced sourcing professionals. Global corporate office located at Dhaka, Bangladesh. Our design. ETC Sourcing offers product sourcing, amazing design collection, best production execution with on-time shipment, best quality assurance, supply chain solutions towards building a stake holding approach to business.",
     image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDFEUfiXKuCs4XIVo0ZQLi6YKTn-LDS_pkNruKhP5Yu_z-xwGT56CMFcYORqNjT_wz58pWmEDLTrxxElMDqmcqc3kDFtUVau1OmhrQOXI-hx4yLP19U1p3RZKtyIVO3WrexQNvEUDoZZeL9dAFBD64Gc8dbBUKTlFtiK58BPQwOQAH_18c--J4gQOyMOe2kfhPrtsRuiLlXXP0lAtnjgdsCKQvhlZlwcMcaBTf_sMNCQiBwlEWiBRSTHCnt4dAt7QgFeeC10Mh-fDpW",
-    italicPart: "Modern Silhouette."
+    italicPart: "Modern Silhouette.",
+    ctaLabel: "See More",
+    ctaLink: "/about"
   },
   {
     title: "Architectural Brutalist Detail.",
@@ -155,7 +157,7 @@ const Home = () => {
   return (
     <main className="relative selection:bg-secondary-fixed selection:text-on-secondary-fixed">
       {/* Hero Section */}
-      <section className="h-screen w-full relative overflow-hidden bg-primary">
+      <section className="min-h-screen w-full relative overflow-hidden bg-primary flex items-center">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeSlideIndex}
@@ -166,13 +168,26 @@ const Home = () => {
             className="absolute inset-0"
           >
             <img src={activeSlide.image} className="w-full h-full object-cover grayscale-[20%]" alt="Hero" />
-            <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/60 to-transparent z-20"></div>
+            <div className={`absolute inset-0 bg-gradient-to-r from-primary ${activeSlideIndex === 0 ? 'via-primary/80' : 'via-primary/60'} to-transparent z-20`}></div>
             <div className="absolute inset-0 noise-texture opacity-30 z-20"></div>
           </motion.div>
         </AnimatePresence>
 
-        <div className="container mx-auto px-8 md:px-16 grid grid-cols-1 md:grid-cols-12 h-full items-center z-30 relative pointer-events-none">
-          <div className="md:col-span-7 pointer-events-auto">
+        <div className="container mx-auto px-6 sm:px-8 md:px-16 grid grid-cols-1 md:grid-cols-12 items-center z-30 relative pointer-events-none py-28 sm:py-32">
+          <div className={`${activeSlideIndex === 0 ? 'md:col-span-9 lg:col-span-8' : 'md:col-span-7'} pointer-events-auto`}>
+            {/* Brand Slogan */}
+            <motion.div
+              initial={{ y: 16, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.6 }}
+              className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/15 mb-6 shadow-lg"
+            >
+              <span className="w-2 h-2 rounded-full bg-secondary-fixed-dim shrink-0" />
+              <span className="text-secondary-fixed-dim tracking-[0.2em] sm:tracking-[0.25em] text-[10px] sm:text-xs uppercase font-label font-bold">
+                Sourcing <span className="text-white/45 mx-1">।</span> Quality <span className="text-white/45 mx-1">।</span> Commitment
+              </span>
+            </motion.div>
+
             {activeSlide.subtitle && (
               <motion.span
                 key={`subtitle-${activeSlideIndex}`}
@@ -188,7 +203,11 @@ const Home = () => {
               initial={{ y: 30, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.2 }}
-              className="text-white font-headline text-4xl sm:text-6xl md:text-8xl font-black leading-[1.1] mb-8 tracking-tighter"
+              className={`text-white font-headline font-black tracking-tighter ${
+                activeSlideIndex === 0
+                  ? 'text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.08] mb-6'
+                  : 'text-4xl sm:text-6xl md:text-8xl leading-[1.1] mb-8'
+              }`}
             >
               {activeSlide.title.replace(activeSlide.italicPart, '')}
               <span className="italic text-surface-container-high font-medium">{activeSlide.italicPart}</span>
@@ -198,31 +217,36 @@ const Home = () => {
               initial={{ y: 30, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.4 }}
-              className="text-on-primary-container font-body text-lg max-w-md mb-12 leading-relaxed"
+              className={`font-body leading-relaxed ${
+                activeSlideIndex === 0
+                  ? 'text-white/85 text-sm sm:text-base md:text-[17px] max-w-2xl mb-8'
+                  : 'text-on-primary-container text-lg max-w-md mb-12'
+              }`}
             >
               {activeSlide.description}
             </motion.p>
             <motion.div
+              key={`cta-${activeSlideIndex}`}
               initial={{ y: 30, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.6 }}
               className="flex gap-4"
             >
-              {/* <Link to="/shop" className="px-8 py-4 editorial-gradient text-white rounded-lg font-bold tracking-wide flex items-center gap-2 group transition-all active:scale-95 shadow-2xl">
-                Shop Collections <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </Link>
-              <button
-                onClick={() => document.getElementById('atelier-series').scrollIntoView({ behavior: 'smooth' })}
-                className="px-8 py-4 bg-transparent border border-white/20 text-white rounded-lg font-bold hover:bg-white/10 transition-all active:scale-95"
-              >
-                View Lookbook
-              </button> */}
+              {activeSlide.ctaLink && (
+                <Link
+                  to={activeSlide.ctaLink}
+                  className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-secondary hover:bg-secondary/90 text-white rounded-DEFAULT font-label text-xs uppercase tracking-[0.2em] font-bold shadow-xl transition-all active:scale-95 group"
+                >
+                  {activeSlide.ctaLabel || 'See More'}
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </Link>
+              )}
             </motion.div>
           </div>
         </div>
 
         {/* Carousel Nav Dots */}
-        <div className="absolute bottom-12 left-1/2 -translate-x-1/2 z-40 flex gap-3">
+        <div className="absolute bottom-6 sm:bottom-10 left-1/2 -translate-x-1/2 z-40 flex gap-3">
           {slides.map((_, i) => (
             <button
               key={i}
