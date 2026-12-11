@@ -36,7 +36,7 @@ app.get('/api/health', (req, res) => {
 const clientDistPath = path.join(__dirname, '../client/dist');
 if (require('fs').existsSync(clientDistPath)) {
     app.use(express.static(clientDistPath));
-    app.get('*', (req, res, next) => {
+    app.get('/{*splat}', (req, res, next) => {
         if (req.path.startsWith('/api')) return next();
         res.sendFile(path.join(clientDistPath, 'index.html'));
     });
