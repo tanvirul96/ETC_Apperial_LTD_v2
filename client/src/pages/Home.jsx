@@ -7,11 +7,11 @@ import api from '../utils/api';
 
 const slides = [
   {
-    title: "Refining the Modern Silhouette.",
+    title: "ETC Apparel Limited.",
     subtitle: "",
-    description: "ETC Apparel Limited is a Multinational apparel buying hub and exporter with a vision to deliver world-class service, quality solutions and value addition services to end products for the textile industries on a global level, beginning from fabrics to fashion through market knowledge, experienced sourcing professionals.",
+    description: "This is a Multinational apparel buying  and sourcing hub with a vision to deliver world-class service, quality solutions and value addition services to end products for the textile industries on a global level, beginning from fabrics to fashion through market knowledge, experienced sourcing professionals.",
     image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDFEUfiXKuCs4XIVo0ZQLi6YKTn-LDS_pkNruKhP5Yu_z-xwGT56CMFcYORqNjT_wz58pWmEDLTrxxElMDqmcqc3kDFtUVau1OmhrQOXI-hx4yLP19U1p3RZKtyIVO3WrexQNvEUDoZZeL9dAFBD64Gc8dbBUKTlFtiK58BPQwOQAH_18c--J4gQOyMOe2kfhPrtsRuiLlXXP0lAtnjgdsCKQvhlZlwcMcaBTf_sMNCQiBwlEWiBRSTHCnt4dAt7QgFeeC10Mh-fDpW",
-    italicPart: "Modern Silhouette.",
+    italicPart: "Apparel Limited.",
     ctaLabel: "See More",
     ctaLink: "/about"
   },
@@ -176,16 +176,16 @@ const Home = () => {
         <div className="container mx-auto px-6 sm:px-8 md:px-16 grid grid-cols-1 md:grid-cols-12 items-center z-30 relative pointer-events-none py-28 sm:py-32">
           <div className={`${activeSlideIndex === 0 ? 'md:col-span-9 lg:col-span-8' : 'md:col-span-7'} pointer-events-auto`}>
             {/* Brand Slogan */}
-            <motion.div
+             {/*<motion.div
               initial={{ y: 16, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.6 }}
               className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/15 mb-6 shadow-lg"
             >
-              <span className="text-secondary-fixed-dim tracking-[0.2em] sm:tracking-[0.25em] text-[10px] sm:text-xs uppercase font-label font-bold">
+             <span className="text-secondary-fixed-dim tracking-[0.2em] sm:tracking-[0.25em] text-[10px] sm:text-xs uppercase font-label font-bold">
                 Sourcing <span className="text-white/45 mx-1">।</span> Quality <span className="text-white/45 mx-1">।</span> Commitment
               </span>
-            </motion.div>
+            </motion.div>*/}
 
             {activeSlide.subtitle && (
               <motion.span
@@ -234,7 +234,7 @@ const Home = () => {
               {activeSlide.ctaLink && (
                 <Link
                   to={activeSlide.ctaLink}
-                  className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-secondary hover:bg-secondary/90 text-white rounded-DEFAULT font-label text-xs uppercase tracking-[0.2em] font-bold shadow-xl transition-all active:scale-95 group"
+                  className="inline-flex items-center gap-2.5 px-7 py-3.5  hover:bg-secondary/30 text-white rounded-DEFAULT font-label text-xs uppercase tracking-[0.2em] font-bold shadow-xl transition-all active:scale-95 group"
                 >
                   {activeSlide.ctaLabel || 'See More'}
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Quote } from 'lucide-react';
+import founderImg from '../assets/founder.jpg';
 
 const Management = () => {
   const leaders = [
@@ -62,27 +63,28 @@ const Management = () => {
         >
           <div className="relative group">
             <div className="absolute -inset-4 bg-surface-container-high rounded-lg -z-10 transition-all group-hover:-inset-2"></div>
-            <img className="w-full aspect-[4/5] object-cover rounded-md shadow-2xl" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80" alt="Julian V. Sterling" />
+            <img className="w-full aspect-[4/5] object-cover rounded-md shadow-2xl" src={founderImg} alt="Julian V. Sterling" />
           </div>
         </motion.div>
         <motion.div 
           initial={{ opacity: 0, x: 30 }}
-          whileInView={{ opacity: 1, x: 0 }}
+          whileInView={{ opacity: 2, x: 0 }}
           className="md:col-span-5 md:col-start-8"
         >
           <span className="font-label text-xs uppercase tracking-[0.3em] text-secondary mb-4 block">Founder & Creative Director</span>
-          <h2 className="text-3xl md:text-5xl font-bold text-primary mb-6 font-headline">Julian V. Sterling</h2>
+          <h2 className="text-3xl md:text-5xl font-bold text-primary mb-6 font-headline">Azizur Rahman</h2>
           <p className="text-lg text-on-surface-variant leading-relaxed mb-8 font-body">
-            With over two decades in high-fashion curation, Julian founded ETC Apparel with a singular vision: to bridge the gap between bespoke craftsmanship and contemporary readiness. His philosophy of "Atmospheric Design" governs every collection we release.
+            With over two decades in high-fashion curation, Azizur Rahman founded ETC Apparel with a singular vision: to bridge the gap between bespoke craftsmanship and contemporary readiness. His philosophy of "Atmospheric Design" governs every collection we release.
           </p>
           <div className="flex items-center gap-4">
             <div className="h-[1px] w-12 bg-outline-variant opacity-50"></div>
-            <span className="font-headline italic text-primary">Julian Sterling</span>
+            <span className="font-headline italic text-primary">Azizur Rahman</span>
           </div>
         </motion.div>
       </section>
 
-      {/* Secondary Management Grid */}
+      {/* ----------------Secondary Management Grid--------------- */}
+      {/*
       <section className="mb-32">
         <div className="flex items-baseline justify-between mb-16 border-b border-outline-variant/10 pb-8">
           <h3 className="text-3xl font-bold text-primary font-headline">Executive Board</h3>
@@ -109,6 +111,7 @@ const Management = () => {
           ))}
         </div>
       </section>
+      */}
 
       {/* Philosophy Block */}
       <section className="py-24 bg-surface-container-low rounded-xl px-12 text-center shadow-inner">
